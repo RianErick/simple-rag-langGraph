@@ -57,7 +57,7 @@ def juiz(pergunta: str, resposta: str, criterio: str) -> Nota:
     """LLM como juiz: critério específico por caso, nota em escala curta, saída estruturada.
     Limitação: o juiz também erra; por isso as checagens duras (banco, tipo) vêm primeiro."""
     from langchain.chat_models import init_chat_model
-    modelo = init_chat_model(os.getenv("JUIZ_MODEL", config.LLM_MODEL), temperature=0).with_structured_output(Nota)
+    modelo = init_chat_model(config.JUIZ_MODEL, temperature=0).with_structured_output(Nota)
     return modelo.invoke(
         "Você avalia respostas de um assistente. Avalie SOMENTE se a resposta cumpre o critério. "
         "O critério é a verdade: não questione nem reinterprete o critério, e não exija o que ele não pede.\n"

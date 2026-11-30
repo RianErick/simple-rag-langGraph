@@ -42,7 +42,7 @@ python -m evals.rodar rag                        # recall@3 (sem LLM)
 python -m evals.rodar e2e                        # 10 casos ponta a ponta + LLM como juiz
 ```
 
-CI (`.github/workflows/ci.yml`): o job 1 roda sempre; o job 2 (LLM) só se houver chave nos secrets.
+Configuração de LLM, RAG e tracing: tudo no `.env` (modelo em `.env.example`).
 
 ## O que ficou de fora (discutir na entrevista)
 

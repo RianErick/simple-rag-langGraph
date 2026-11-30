@@ -37,7 +37,7 @@ class Estado(TypedDict):
 
 @lru_cache
 def llm():
-    return init_chat_model(config.LLM_MODEL, temperature=0)
+    return init_chat_model(config.LLM_MODEL, temperature=config.LLM_TEMPERATURE)
 
 
 BASE = (
