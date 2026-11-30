@@ -1,0 +1,56 @@
+# Sobe o sistema inteiro: Postgres (pgvector) + backend Java + agente Python.
+#   docker compose up -d --build
+# Front: http://localhost:8085
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: suporte
+      POSTGRES_USER: suporte
+      POSTGRES_PASSWORD: suporte
+    ports: ["5442:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U suporte -d suporte"]
+      interval: 3s
+      retries: 20
+
+  backend:
+    build: ./backend
+    environment:
+      DB_URL: jdbc:postgresql://postgres:5432/suporte
+      AGENTE_URL: http://agente:8095
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-troque-este-token}
+    ports: ["8085:8085"]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/localhost/8085'"]
+      interval: 5s
+      retries: 30
+    depends_on:
+      postgres: { condition: service_healthy }
+
+  agente:
+    build:
+      context: .                      # precisa enxergar ../base-conhecimento
+      dockerfile: agente/Dockerfile
+    env_file: [.env]
+    environment:
+      DATABASE_URL: postgresql://suporte:suporte@postgres:5432/suporte
+      MCP_URL: http://backend:8085/mcp
+      SERVICE_TOKEN: ${SERVICE_TOKEN:-troque-este-token}
+    ports: ["8095:8095"]
+    healthcheck:   # só fica "healthy" depois de baixar os modelos e ingerir a base
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8095/saude')"]
+      interval: 5s
+      retries: 60
+      start_period: 120s
+    volumes:
+      - modelos:/modelos   # embeddings/reranker baixados uma vez só
+    depends_on:
+      postgres: { condition: service_healthy }
+
+volumes:
+  pgdata:
+  modelos:
