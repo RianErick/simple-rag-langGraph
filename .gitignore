@@ -1,0 +1,7 @@
+.env
+.venv/
+__pycache__/
+target/
+relatorio-*.json
+.idea/
+.pytest_cache/
