@@ -1,0 +1,21 @@
+server:
+  port: 8085
+
+spring:
+  application.name: suporte-backend
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5442/suporte}
+    username: suporte
+    password: suporte
+  sql.init:
+    mode: always            # roda schema.sql e data.sql (idempotentes) na subida
+  ai.mcp.server:
+    name: registros-mcp
+    version: 0.1.0
+    type: SYNC
+    protocol: STREAMABLE    # transporte "Streamable HTTP" do MCP, endpoint /mcp
+    instructions: "Ferramentas para consultar e excluir registros. A autorização é sempre validada aqui no servidor."
+
+suporte:
+  agente-url: ${AGENTE_URL:http://localhost:8095}
+  service-token: ${SERVICE_TOKEN:troque-este-token}   # agente <-> backend (serviço a serviço)
