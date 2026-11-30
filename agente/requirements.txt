@@ -1,0 +1,16 @@
+langgraph==1.2.24
+langchain==1.5.2
+langgraph-checkpoint-postgres==3.2.1
+mcp==1.30.0
+fastembed==0.9.1
+pgvector==0.5.1
+psycopg[binary,pool]==3.3.9
+fastapi
+uvicorn
+httpx
+pyyaml
+langfuse==5.2.0
+langchain-google-genai==4.5.3
+langchain-openai==1.8.5
+langchain-anthropic==1.7.13
+langchain-groq==1.2.1
